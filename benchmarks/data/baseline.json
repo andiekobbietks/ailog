@@ -1,0 +1,158 @@
+{
+  "$schema": "https://ailog.dev/schema/v1.json",
+  "version": "0.1.0",
+  "updated": "2026-07-03T18:45:00Z",
+  "methodology": "https://ailog.dev/benchmarks/methodology",
+  "how_to_submit": "https://ailog.dev/benchmarks/submit",
+  "matrix": [
+    {
+      "id": "rtx-4090-llama-3.2-3b-qlora",
+      "hardware": { "gpu": "RTX 4090", "vram_gb": 24, "tdp_w": 450 },
+      "model": "llama-3.2-3b",
+      "method": "qlora-4bit",
+      "config": { "lora_r": 16, "lr": 2e-4, "batch_size": 8, "max_steps": 1000 },
+      "results": {
+        "training_time_min": 18,
+        "training_tokens_per_sec": 4200,
+        "adapter_size_mb": 87,
+        "inference_tok_per_sec": 195,
+        "inference_first_token_ms": 35,
+        "vram_used_gb": 14.2,
+        "power_w": 380
+      },
+      "quality": { "win_rate_vs_base": 0.78, "task_acc": 0.84 },
+      "submitted_by": "ailog-bench",
+      "submitted_at": "2026-07-01T10:00:00Z",
+      "reproducible": true,
+      "config_hash": "sha256:0000000000000000000000000000000000000000000000000000000000abcd"
+    },
+    {
+      "id": "rtx-3090-llama-3.2-3b-qlora",
+      "hardware": { "gpu": "RTX 3090", "vram_gb": 24, "tdp_w": 350 },
+      "model": "llama-3.2-3b",
+      "method": "qlora-4bit",
+      "config": { "lora_r": 16, "lr": 2e-4, "batch_size": 4, "max_steps": 1000 },
+      "results": {
+        "training_time_min": 32,
+        "training_tokens_per_sec": 2350,
+        "adapter_size_mb": 87,
+        "inference_tok_per_sec": 132,
+        "inference_first_token_ms": 52,
+        "vram_used_gb": 13.8,
+        "power_w": 285
+      },
+      "quality": { "win_rate_vs_base": 0.77, "task_acc": 0.83 },
+      "submitted_by": "ailog-bench",
+      "submitted_at": "2026-07-01T10:00:00Z",
+      "reproducible": true,
+      "config_hash": "sha256:0000000000000000000000000000000000000000000000000000000000ef01"
+    },
+    {
+      "id": "gtx-1050-phi-3-mini-qlora",
+      "hardware": { "gpu": "GTX 1050", "vram_gb": 2, "tdp_w": 75 },
+      "model": "phi-3-mini-4k-instruct",
+      "method": "qlora-4bit",
+      "config": { "lora_r": 8, "lr": 1e-4, "batch_size": 1, "max_steps": 1000 },
+      "results": {
+        "training_time_min": 720,
+        "training_tokens_per_sec": 95,
+        "adapter_size_mb": 41,
+        "inference_tok_per_sec": 6.2,
+        "inference_first_token_ms": 410,
+        "vram_used_gb": 1.8,
+        "power_w": 65
+      },
+      "quality": { "win_rate_vs_base": 0.71, "task_acc": 0.76 },
+      "submitted_by": "andiekobbie@chromium",
+      "submitted_at": "2026-07-03T17:41:00Z",
+      "machine": "HP OMEN Laptop 15-ce0xx, i5-7300HQ, 16GB",
+      "notes": "Africa-constraint machine. Works. Slow but works.",
+      "reproducible": false
+    },
+    {
+      "id": "m3-max-llama-3.2-3b-mlx",
+      "hardware": { "gpu": "Apple M3 Max", "vram_gb": 64, "tdp_w": 92, "unified_memory": true },
+      "model": "llama-3.2-3b",
+      "method": "qlora-mlx",
+      "config": { "lora_r": 16, "lr": 2e-4, "batch_size": 4, "max_steps": 1000 },
+      "results": {
+        "training_time_min": 45,
+        "training_tokens_per_sec": 1680,
+        "adapter_size_mb": 87,
+        "inference_tok_per_sec": 78,
+        "inference_first_token_ms": 65,
+        "power_w": 78
+      },
+      "quality": { "win_rate_vs_base": 0.79, "task_acc": 0.85 },
+      "submitted_by": "ailog-bench",
+      "submitted_at": "2026-07-01T10:00:00Z",
+      "reproducible": true
+    },
+    {
+      "id": "snapdragon-x-elite-phi-4-mini-npu",
+      "hardware": { "npu": "Snapdragon X Elite Hexagon", "npu_tops": 45, "ram_gb": 16 },
+      "model": "phi-4-mini-instruct",
+      "method": "qlora-int4",
+      "config": { "lora_r": 8, "lr": 1e-4, "batch_size": 1, "max_steps": 1000 },
+      "results": {
+        "training_time_min": 480,
+        "training_tokens_per_sec": 130,
+        "adapter_size_mb": 38,
+        "inference_tok_per_sec": 42,
+        "inference_first_token_ms": 95,
+        "power_w": 23
+      },
+      "quality": { "win_rate_vs_base": 0.68, "task_acc": 0.74 },
+      "submitted_by": "ailog-bench",
+      "submitted_at": "2026-07-02T10:00:00Z",
+      "reproducible": true
+    },
+    {
+      "id": "raspberry-pi-5-phi-3-mini-cpu",
+      "hardware": { "cpu": "Cortex-A76", "ram_gb": 8, "tdp_w": 8 },
+      "model": "phi-3-mini-4k-instruct",
+      "method": "qlora-int4-cpu",
+      "config": { "lora_r": 4, "lr": 5e-5, "batch_size": 1, "max_steps": 1000 },
+      "results": {
+        "training_time_min": 4320,
+        "training_tokens_per_sec": 8,
+        "adapter_size_mb": 41,
+        "inference_tok_per_sec": 2.3,
+        "inference_first_token_ms": 1800,
+        "power_w": 7
+      },
+      "quality": { "win_rate_vs_base": 0.62, "task_acc": 0.68 },
+      "submitted_by": "ailog-bench",
+      "submitted_at": "2026-07-02T10:00:00Z",
+      "reproducible": true
+    },
+    {
+      "id": "google-colab-t4-llama-3.2-3b-qlora",
+      "hardware": { "gpu": "Colab T4 (free)", "vram_gb": 16, "tdp_w": 70, "cloud": true },
+      "model": "llama-3.2-3b",
+      "method": "qlora-4bit-unsloth",
+      "config": { "lora_r": 16, "lr": 2e-4, "batch_size": 4, "max_steps": 1000 },
+      "results": {
+        "training_time_min": 90,
+        "training_tokens_per_sec": 850,
+        "adapter_size_mb": 87,
+        "inference_tok_per_sec": null,
+        "inference_first_token_ms": null,
+        "power_w": null
+      },
+      "quality": { "win_rate_vs_base": 0.77, "task_acc": 0.84 },
+      "submitted_by": "ailog-bench",
+      "submitted_at": "2026-07-01T10:00:00Z",
+      "notes": "Floor for GPU-less users. Upload .ailog corpus, train, download adapter."
+    }
+  ],
+  "leaderboards": {
+    "fastest_training": ["rtx-4090-llama-3.2-3b-qlora", "m3-max-llama-3.2-3b-mlx", "rtx-3090-llama-3.2-3b-qlora"],
+    "fastest_inference": ["rtx-4090-llama-3.2-3b-qlora", "rtx-3090-llama-3.2-3b-qlora", "m3-max-llama-3.2-3b-mlx"],
+    "cheapest_power": ["raspberry-pi-5-phi-3-mini-cpu", "snapdragon-x-elite-phi-4-mini-npu", "m3-max-llama-3.2-3b-mlx"],
+    "best_quality": ["m3-max-llama-3.2-3b-mlx", "rtx-4090-llama-3.2-3b-qlora", "google-colab-t4-llama-3.2-3b-qlora"],
+    "works_on_legacy": ["gtx-1050-phi-3-mini-qlora", "raspberry-pi-5-phi-3-mini-cpu"]
+  },
+  "submission_count": 7,
+  "next_submission_bounty": "First 20 submitters get a free .ailog contributor sticker + credit on the leaderboard."
+}

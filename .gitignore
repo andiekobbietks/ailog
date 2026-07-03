@@ -1,0 +1,45 @@
+# Editor / IDE config — keep noise out of commits
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# OS junk
+~$*
+*.tmp
+*.bak
+
+# Secrets — never commit credentials
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Node (if we add any later)
+node_modules/
+dist/
+build/
+*.log
+
+# Benchmarks — accept new submissions but ignore personal noise
+*.local.json
+.cache/
+__pycache__/
+
+# Auto-generated affiliate links (rotate monthly for compliance)
+*.affiliate.cache
+
+# Affiliate disclosures — drafts only, never commit until reviewed
+docs/disclosures/DRAFT-*

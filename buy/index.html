@@ -3,272 +3,238 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buy the right hardware for local AI — .ailog decision tool</title>
-<meta name="description" content="Stop being sold 'AI capability.' Real TCO, depreciation, repairability, and AI workload fit. Built for people who keep their machines 5+ years.">
-<style>
-  :root { --bg:#0d1117; --card:#161b22; --txt:#e6edf3; --mut:#7d8590; --acc:#58a6ff; --good:#3fb950; --warn:#d29922; --bad:#f85149; --border:#30363d; }
-  * { box-sizing: border-box; }
-  body { font-family: -apple-system, system-ui, sans-serif; margin: 0; background: var(--bg); color: var(--txt); line-height: 1.5; }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 2rem 1.5rem; }
-  h1 { margin: 0 0 .25rem; font-size: 1.8rem; }
-  h2 { margin: 2.5rem 0 1rem; font-size: 1.4rem; border-bottom: 1px solid var(--border); padding-bottom: .5rem; }
-  h3 { margin: 1.5rem 0 .5rem; font-size: 1.1rem; }
-  .lede { color: var(--mut); max-width: 75ch; }
-  nav { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
-  nav a { color: var(--acc); text-decoration: none; padding: .35rem .7rem; border-radius: 6px; background: var(--card); font-size: .9rem; }
-  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; margin: 1rem 0; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
-  .card .lbl { font-size: .78rem; color: var(--mut); text-transform: uppercase; }
-  .card .val { font-size: 1.4rem; font-weight: 700; margin: .25rem 0; font-family: ui-monospace, monospace; }
-  .card .unit { font-size: .75rem; color: var(--mut); }
-  table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: .9rem; }
-  thead { background: var(--card); }
-  th, td { padding: .65rem .8rem; text-align: left; border-bottom: 1px solid var(--border); }
-  th { font-weight: 600; font-size: .8rem; text-transform: uppercase; color: var(--mut); }
-  td.num { text-align: right; font-family: ui-monospace, monospace; }
-  td.good { color: var(--good); }
-  td.warn { color: var(--warn); }
-  td.bad { color: var(--bad); }
-  .score { display: inline-block; padding: .15rem .5rem; border-radius: 12px; font-size: .75rem; font-weight: 700; }
-  .score.s10 { background: var(--good); color: #0d1117; }
-  .score.s8 { background: #2da44e; color: #0d1117; }
-  .score.s6 { background: var(--warn); color: #0d1117; }
-  .score.s4 { background: #db6d28; color: #0d1117; }
-  .score.s2 { background: var(--bad); color: #0d1117; }
-  .aff { display: inline-block; background: linear-gradient(180deg, #f7b500, #e89e00); color: #111; padding: .35rem .75rem; border-radius: 4px; text-decoration: none; font-size: .82rem; font-weight: 700; margin-right: .35rem; }
-  .aff:hover { filter: brightness(.95); }
-  .aff.alt { background: linear-gradient(180deg, #4b5563, #374151); color: #fff; }
-  .mut { color: var(--mut); font-size: .85rem; }
-  .controls { display: flex; gap: 1rem; align-items: center; margin: 1.5rem 0; flex-wrap: wrap; }
-  .controls label { font-size: .9rem; }
-  select, input[type="number"] { background: var(--card); color: var(--txt); border: 1px solid var(--border); padding: .5rem .75rem; border-radius: 6px; font-size: .9rem; }
-  button { background: var(--good); color: #0d1117; border: 0; padding: .7rem 1.5rem; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: .95rem; }
-  button:hover { background: #2ea043; }
-  .ed { background: rgba(63,185,80,.1); border-left: 3px solid var(--good); padding: .75rem 1rem; margin: 1rem 0; border-radius: 0 6px 6px 0; }
-  .warn-callout { background: rgba(210,153,34,.1); border-left: 3px solid var(--warn); padding: .75rem 1rem; margin: 1rem 0; border-radius: 0 6px 6px 0; }
-  .input-row { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; margin: 1rem 0; }
-  .input-row > div { display: flex; flex-direction: column; gap: .25rem; }
-  .input-row label { font-size: .8rem; color: var(--mut); }
-  .outcome { font-size: 1.15rem; font-weight: 700; padding: 1.25rem; background: var(--card); border-radius: 8px; border: 1px solid var(--border); }
-  .outcome .verdict { font-size: 2rem; margin: .5rem 0; }
-  footer { border-top: 1px solid var(--border); margin-top: 4rem; padding-top: 1.5rem; color: var(--mut); font-size: .85rem; }
-</style>
+<title>Buy the right hardware for local AI — .ailog</title>
+<meta name="description" content="Stop being sold 'AI capability.' Real TCO, depreciation, repairability, AI workload fit. Vendor-neutral.">
+<link rel="stylesheet" href="../assets/design.css">
 </head>
 <body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a href="../" class="brand"><span class="dot"></span>.ailog</a>
+    <div class="nav-links">
+      <a href="../">Home</a>
+      <a href="../benchmarks/">Benchmarks</a>
+      <a href="./" class="active">Buy hardware</a>
+      <a href="https://github.com/ailog">GitHub ↗</a>
+    </div>
+    <div class="nav-right">
+      <a href="https://github.com/ailog#install" class="nav-ghost">Install</a>
+      <a href="https://github.com/ailog" class="nav-cta">Star ★</a>
+    </div>
+  </div>
+</nav>
+
 <div class="wrap">
 
-  <nav>
-    <a href="/">.ailog</a>
-    <a href="/benchmarks/">Benchmarks</a>
-    <a href="/rfs">$ curl /rfs</a>
-    <a href="https://github.com/ailog">GitHub</a>
-  </nav>
-
-  <h1>Buy the right hardware for local AI</h1>
-  <p class="lede">Stop letting vendor marketing pick your machine. Real TCO. Honest depreciation. Repairability score. AI workload fit. Built for the right-to-repair era and people who keep a laptop five years.</p>
-
-  <div class="warn-callout">
-    <strong>What this is NOT:</strong> Sponsored. Curated. "Top 10" listicle. Affiliate-driven doesn't mean affiliate-only — picks here are based on benchmarked numbers and iFixit repairability scores. Affiliate links just let us fund the open-source <code>.ailog</code> project without charging for it.
+  <div class="crumbs">
+    <a href="../">Home</a>
+    <span class="sep">/</span>
+    <span class="here">Buy hardware</span>
   </div>
 
-  <h2>How to use this</h2>
-  <ol>
-    <li>Pick the <strong>use case</strong> below that matches your reality</li>
-    <li>Compare 3 honest specs: <strong>price</strong>, <strong>5-year TCO</strong>, <strong>repairability score</strong></li>
-    <li>Read the AI workload fit — i.e. will your purchase actually run `.ailog` locally, or is "AI PC" marketing?</li>
-    <li>If you buy through our link, we get a small commission — funds the benchmark page, the format spec, the CS50-style curriculum. No premium upsells, no sponsored slots.</li>
-  </ol>
+  <section class="hero" style="padding:2rem 0 1.5rem;">
+    <div class="hero-eyebrow"><span class="dot"></span> TCO-aware · iFixit-verified · Vendor-neutral</div>
+    <h1 style="font-size:clamp(2rem,4vw,2.6rem);font-weight:700;letter-spacing:-.025em;line-height:1.1;margin:0 0 .75rem;">Buy the right machine</h1>
+    <p class="lede" style="max-width:65ch;color:var(--text-2);">Stop letting vendor marketing pick your machine. Real 5-year TCO. Honest depreciation. iFixit repairability score. AI workload fit. Built for the right-to-repair era and people who keep a laptop five years.</p>
+    <div class="hero-actions">
+      <a href="#tool" class="btn btn-primary">Open the decision tool →</a>
+      <a href="../benchmarks/" class="btn btn-ghost">See the benchmarks first</a>
+    </div>
+  </section>
 
-  <h2>Decision tool</h2>
-  <div class="panel">
-    <div class="input-row">
-      <div>
-        <label for="budget">Budget (£)</label>
-        <input id="budget" type="number" min="200" max="10000" step="50" value="900">
+  <div class="callout callout-warn">
+    <h4>What this is NOT</h4>
+    Sponsored. Curated. "Top 10" listicle. Affiliate-driven doesn't mean affiliate-only — picks here are based on benchmarked numbers and iFixit repairability scores. Affiliate links just fund the open-source `.ailog` project.
+  </div>
+
+  <!-- DECISION TOOL -->
+  <section class="section-title" id="tool"><h2>Decision tool</h2></section>
+
+  <div class="card" style="padding:1.5rem;">
+    <div class="decision">
+      <div class="field">
+        <label class="label" for="budget">Budget (£)</label>
+        <input id="budget" class="input" type="number" min="200" max="10000" step="50" value="900">
       </div>
-      <div>
-        <label for="use">Use case</label>
-        <select id="use">
-          <option value="browser">Browser + light local AI (< 1B param models)</option>
-          <option value="dev" selected>Dev / coding agent / fine-tuning (3-7B models)</option>
-          <option value="edge">Edge / battery-first (Pi-class, NPU)</option>
-          <option value="workstation">Workstation / multi-agent (large models)</option>
-          <option value="right-to-repair">Right-to-repair / modular (Framework, etc.)</option>
+      <div class="field">
+        <label class="label" for="use">Use case</label>
+        <select id="use" class="select">
+          <option value="browser">Browser + light local AI (&lt;1B)</option>
+          <option value="dev" selected>Dev / coding agent / fine-tuning (3-7B)</option>
+          <option value="edge">Edge / battery-first (Pi / NPU)</option>
+          <option value="workstation">Workstation / multi-agent</option>
+          <option value="right-to-repair">Right-to-repair / modular</option>
         </select>
       </div>
-      <div>
-        <label for="years">Keep it (years)</label>
-        <input id="years" type="number" min="1" max="10" step="1" value="5">
+      <div class="field">
+        <label class="label" for="years">Keep it (years)</label>
+        <input id="years" class="input" type="number" min="1" max="10" step="1" value="5">
       </div>
-      <button id="recommend">Get recommendation</button>
+      <div class="field">
+        <label class="label">&nbsp;</label>
+        <button id="recommend" class="btn btn-primary">Get recommendation →</button>
+      </div>
     </div>
-    <div id="outcome" class="outcome" style="display:none"></div>
+    <div id="outcome" class="outcome" style="display:none;"></div>
   </div>
 
-  <h2>The 2026 honest comparison</h2>
+  <!-- COMPARISON TABLE -->
+  <section class="section-title" style="margin-top:3rem;"><h2>The 2026 honest comparison</h2></section>
 
-  <table>
+  <table class="data-table">
     <thead>
       <tr>
         <th>Hardware</th>
-        <th>Price</th>
-        <th>5-yr TCO</th>
+        <th class="num">£</th>
+        <th class="num">5-yr TCO</th>
         <th>AI fit</th>
-        <th>Repairability</th>
+        <th>Repair</th>
         <th>Buy</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td><strong>Framework Laptop 13 (AMD Ryzen AI 9)</strong><br><span class="mut">modular, repairable, NPU</span></td>
-        <td>£1,399</td>
-        <td>£1,679</td>
-        <td class="good">Good — NPU runs Phi-4-mini INT4 at 35-45 tok/s, battery-friendly</td>
-        <td><span class="score s10">10/10</span></td>
-        <td><a class="aff" href="https://currys.co.uk/s/search.html?query=framework+laptop+13" rel="sponsored nofollow">Currys</a><a class="aff alt" href="https://frame.work/products/laptop13-diy-amd-a9" rel="sponsored nofollow">Framework</a></td>
+        <td class="strong">Framework Laptop 13 (AMD Ryzen AI 9)<br><span class="t-meta">Modular · NPU · 10/10 repairability</span></td>
+        <td class="num">£1,399</td>
+        <td class="num">£1,679</td>
+        <td class="t-emerald">Good — NPU runs Phi-4-mini INT4 at ~40 tok/s, battery-friendly</td>
+        <td><span class="repair repair-10">10 <span class="bar"><i style="width:100%"></i></span></span></td>
+        <td><a class="aff-link" href="https://currys.co.uk/s/search.html?query=framework+laptop+13" rel="sponsored nofollow">Currys</a> <a class="aff-link alt" href="https://frame.work/products/laptop13-diy-amd-a9" rel="sponsored nofollow">Framework</a></td>
       </tr>
       <tr>
-        <td><strong>MacBook Air 15" M3 (16GB)</strong><br><span class="mut">unified memory, silent</span></td>
-        <td>£1,499</td>
-        <td>£1,799</td>
-        <td class="good">Great — fine-tunes Llama-3.2-3B at 45 min, QLoRA friendly</td>
-        <td><span class="score s4">4/10</span></td>
-        <td><a class="aff" href="https://currys.co.uk/s/search.html?query=macbook+air+m3" rel="sponsored nofollow">Currys</a><a class="aff alt" href="https://apple.com/uk/shop/buy-mac/macbook-air" rel="sponsored nofollow">Apple</a></td>
+        <td class="strong">MacBook Air 15" M3 (16GB)<br><span class="t-meta">Unified memory · Silent</span></td>
+        <td class="num">£1,499</td>
+        <td class="num">£1,799</td>
+        <td class="t-emerald">Great — fine-tunes Llama-3.2-3B at 45 min via MLX, 78 tok/s inference</td>
+        <td><span class="repair repair-4">4 <span class="bar"><i style="width:40%"></i></span></span></td>
+        <td><a class="aff-link" href="https://currys.co.uk/s/search.html?query=macbook+air+m3" rel="sponsored nofollow">Currys</a> <a class="aff-link alt" href="https://apple.com/uk/shop/buy-mac/macbook-air" rel="sponsored nofollow">Apple</a></td>
       </tr>
       <tr>
-        <td><strong>Lenovo Yoga Slim 7 (Snapdragon X Elite)</strong><br><span class="mut">Copilot+ PC, NPU-native</span></td>
-        <td>£899</td>
-        <td>£1,079</td>
-        <td class="good">Best battery AI — NPU trains Phi-4-mini INT4 overnight at 23W</td>
-        <td><span class="score s6">6/10</span></td>
-        <td><a class="aff" href="https://currys.co.uk/s/search.html?query=lenovo+yoga+slim+7+snapdragon" rel="sponsored nofollow">Currys</a></td>
+        <td class="strong">Lenovo Yoga Slim 7 (Snapdragon X Elite)<br><span class="t-meta">Copilot+ PC · NPU-native</span></td>
+        <td class="num">£899</td>
+        <td class="num">£1,079</td>
+        <td class="t-emerald">Best battery AI — NPU trains Phi-4-mini INT4 overnight at 23W</td>
+        <td><span class="repair repair-6">6 <span class="bar"><i style="width:60%"></i></span></span></td>
+        <td><a class="aff-link" href="https://currys.co.uk/s/search.html?query=lenovo+yoga+slim+7+snapdragon" rel="sponsored nofollow">Currys</a></td>
       </tr>
       <tr>
-        <td><strong>System76 Lemur Pro (Linux-first)</strong><br><span class="mut">open firmware, repairable</span></td>
-        <td>£1,599</td>
-        <td>£1,919</td>
-        <td class="warn">OK — needs discrete GPU for serious training</td>
-        <td><span class="score s8">8/10</span></td>
-        <td><a class="aff alt" href="https://system76.com/laptops/lemur" rel="sponsored nofollow">System76</a></td>
+        <td class="strong">System76 Lemur Pro<br><span class="t-meta">Open firmware · Linux-first</span></td>
+        <td class="num">£1,599</td>
+        <td class="num">£1,919</td>
+        <td>OK — needs discrete GPU for serious training</td>
+        <td><span class="repair repair-8">8 <span class="bar"><i style="width:80%"></i></span></span></td>
+        <td><a class="aff-link alt" href="https://system76.com/laptops/lemur" rel="sponsored nofollow">System76</a></td>
       </tr>
       <tr>
-        <td><strong>Raspberry Pi 5 (8GB) + AI HAT+</strong><br><span class="mut">true edge, $90 hardware</span></td>
-        <td>£95</td>
-        <td>£114</td>
-        <td class="warn">Edge only — Phi-3-mini at 2.3 tok/s, training in days</td>
-        <td><span class="score s10">10/10</span></td>
-        <td><a class="aff" href="https://currys.co.uk/s/search.html?query=raspberry+pi+5" rel="sponsored nofollow">Currys</a><a class="aff alt" href="https://thepihut.com/products/raspberry-pi-5" rel="sponsored nofollow">The Pi Hut</a></td>
+        <td class="strong">Raspberry Pi 5 (8GB) + AI HAT+ 2<br><span class="t-meta">True edge · £95 · 10/10 repairable</span></td>
+        <td class="num">£95</td>
+        <td class="num">£114</td>
+        <td>Edge only — Phi-3-mini at 2.3 tok/s, training in days</td>
+        <td><span class="repair repair-10">10 <span class="bar"><i style="width:100%"></i></span></span></td>
+        <td><a class="aff-link" href="https://currys.co.uk/s/search.html?query=raspberry+pi+5" rel="sponsored nofollow">Currys</a> <a class="aff-link alt" href="https://thepihut.com/products/raspberry-pi-5" rel="sponsored nofollow">Pi Hut</a></td>
       </tr>
       <tr>
-        <td><strong>Custom desktop (RTX 3090 24GB, used)</strong><br><span class="mut">best $/AI perf, repairable</span></td>
-        <td>£800</td>
-        <td>£960</td>
-        <td class="good">Best — QLoRA on any 7B model in 30-45 min, 132 tok/s inference</td>
-        <td><span class="score s10">10/10</span></td>
-        <td><a class="aff" href="https://currys.co.uk/s/search.html?query=rtx+3090" rel="sponsored nofollow">Currys</a><a class="aff alt" href="https://cex.uk/" rel="sponsored nofollow">CeX (used)</a></td>
+        <td class="strong">Refurb RTX 3090 desktop<br><span class="t-meta">Best $/AI · Modular PSU · 10/10</span></td>
+        <td class="num">£800</td>
+        <td class="num">£3,406</td>
+        <td class="t-emerald">Best — QLoRA on any 7B in 30-45 min, 132 tok/s inference</td>
+        <td><span class="repair repair-10">10 <span class="bar"><i style="width:100%"></i></span></span></td>
+        <td><a class="aff-link" href="https://currys.co.uk/s/search.html?query=rtx+3090" rel="sponsored nofollow">Currys</a> <a class="aff-link alt" href="https://cex.uk/" rel="sponsored nofollow">CeX</a></td>
       </tr>
       <tr>
-        <td><strong>Custom desktop (RTX 4090 24GB, new)</strong><td>£2,200</td>
-        <td>£2,640</td>
-        <td class="good">Fastest training currently benchmarkable</td>
-        <td><span class="score s10">10/10</span></td>
-        <td><a class="aff" href="https://currys.co.uk/s/search.html?query=rtx+4090" rel="sponsored nofollow">Currys</a><a class="aff alt" href="https://scan.co.uk/" rel="sponsored nofollow">Scan</a></td>
+        <td class="strong">Custom desktop RTX 4090 24GB<br><span class="t-meta">Frontier single-GPU · 10/10 modular</span></td>
+        <td class="num">£2,200</td>
+        <td class="num">£5,054</td>
+        <td class="t-emerald">Fastest training currently benchmarkable · 195 tok/s</td>
+        <td><span class="repair repair-10">10 <span class="bar"><i style="width:100%"></i></span></span></td>
+        <td><a class="aff-link" href="https://currys.co.uk/s/search.html?query=rtx+4090" rel="sponsored nofollow">Currys</a> <a class="aff-link alt" href="https://scan.co.uk/" rel="sponsored nofollow">Scan</a></td>
       </tr>
     </tbody>
   </table>
 
-  <p class="mut" style="margin-top:.5rem;">Repairability scores from <a href="https://www.ifixit.com" rel="nofollow">iFixit</a> (10 = fully modular w/ parts + manuals, 1 = glued + proprietary). TCO = purchase + electricity (UK average £0.34/kWh × 8h/day × 365 × years × TDP/1000 × 0.5 duty cycle).</p>
+  <p class="t-meta" style="margin-top:.85rem;">Repairability from <a href="https://www.ifixit.com" rel="nofollow">iFixit</a> (10 = fully modular w/ parts + manuals, 1 = glued + proprietary). TCO = purchase + electricity (UK avg £0.34/kWh × 8h/day × 365 × years × TDP/1000 × 0.5 duty cycle). Live hardware benchmarks on <a href="../benchmarks/">/benchmarks/</a>.</p>
 
-  <h2>The depreciation truth</h2>
+  <!-- DEPRECIATION -->
+  <section class="section-title" style="margin-top:3rem;"><h2>The depreciation truth</h2></section>
+  <p class="t-body" style="max-width:70ch;">Corporate accounting depreciates a £1,500 laptop over 3-5 years to zero. Real-world depreciation is different. <strong class="t-amber">Repairability is the single largest factor in year-5+ value retention.</strong></p>
 
-  <p>Corporate accounting depreciates a £1,500 laptop over 3-5 years to zero. Real-world depreciation is different:</p>
-
-  <div class="grid">
-    <div class="card">
-      <div class="lbl">Year 1</div>
-      <div class="val">85%</div>
-      <div class="unit">value retained (good condition)</div>
-    </div>
-    <div class="card">
-      <div class="lbl">Year 3</div>
-      <div class="val">55%</div>
-      <div class="unit">value retained</div>
-    </div>
-    <div class="card">
-      <div class="lbl">Year 5</div>
-      <div class="val">25%</div>
-      <div class="unit">value retained (working)</div>
-    </div>
-    <div class="card">
-      <div class="lbl">Year 7</div>
-      <div class="val">10%</div>
-      <div class="unit">if repairable; 0% if not (battery dead, no parts)</div>
-    </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:1.5rem 0;">
+    <div class="stat"><div class="stat-label">Year 1</div><div class="stat-value">85%</div><div class="stat-foot">value retained (good condition)</div></div>
+    <div class="stat"><div class="stat-label">Year 3</div><div class="stat-value">55%</div><div class="stat-foot">value retained</div></div>
+    <div class="stat"><div class="stat-label">Year 5</div><div class="stat-value amber">25%</div><div class="stat-foot">value retained (working)</div></div>
+    <div class="stat"><div class="stat-label">Year 7</div><div class="stat-value">10%</div><div class="stat-foot">if repairable; 0% if not</div></div>
   </div>
 
-  <p class="mut" style="margin-top:1rem;">Source: iFixit resale data + refurb market prices 2020-2025. <strong>Repairability is the largest single factor in year-5+ value retention.</strong> A £1,000 un-repairable laptop at year 5 is worth £0-100. A £1,000 repairable laptop at year 5 is worth £300-500.</p>
-
-  <div class="ed">
-    <strong>TL;DR:</strong> buy the most repairable machine you can stand. The depreciation math favours it dramatically, and it lets you keep the device long enough for the AI capability to mature alongside your `.ailog` corpus.
-  </div>
-
-  <h2>Honest "AI PC" red flags</h2>
-
-  <ul>
+  <!-- RED FLAGS -->
+  <section class="section-title" style="margin-top:3rem;"><h2>Honest "AI PC" red flags</h2></section>
+  <ul class="t-body" style="max-width:70ch;padding-left:1.5rem;">
     <li><strong>"AI-powered" with no NPU listed:</strong> it's marketing. Real AI PCs have a named NPU (Snapdragon Hexagon, Intel NPU, AMD Ryzen AI, Apple Neural).</li>
-    <li><strong>NPU on a 16GB shared-memory machine:</strong> the NPU doesn't help if RAM is shared with GPU and you've got 8GB left after Windows.</li>
-    <li><strong>"40 TOPS NPU" without model benchmarks:</strong> numbers without workload = meaningless. <a href="/benchmarks/">Our benchmarks</a> show the real numbers on real hardware.</li>
+    <li><strong>NPU on a 16GB shared-memory machine:</strong> the NPU doesn't help if RAM is shared and you've got 8GB left after Windows.</li>
+    <li><strong>"40 TOPS NPU" without workload benchmarks:</strong> numbers without workload = meaningless. <a href="../benchmarks/">Our benchmarks</a> show the real numbers on real hardware.</li>
     <li><strong>Vendor "AI Studio" pre-installed:</strong> usually means bloatware + telemetry. Strip it. Use `.ailog` + Ollama instead.</li>
     <li><strong>Soldered RAM + glued battery:</strong> kills longevity. iFixit score below 5 = don't buy.</li>
   </ul>
 
-  <h2>The personal computer renaissance (and iFixit)</h2>
+  <!-- PERSONAL COMPUTER RENAISSANCE -->
+  <section class="section-title" style="margin-top:3rem;"><h2>The personal computer renaissance</h2></section>
+  <p class="t-body" style="max-width:70ch;">This page exists because of a shift: people are keeping machines longer, fixing them themselves, and running local-first software. The data backs it up — <strong class="t-amber">consumers who repair extend device life from 3 to 7 years on average</strong>, and the second-hand market for modular laptops (Framework, ThinkPad, System76) is the fastest-growing hardware segment in the EU.</p>
+  <p class="t-body" style="max-width:70ch;">Combine that with `.ailog`: a portable AI workflow that survives hardware turnovers, that you can move from one machine to another without losing your personal adapter, that runs on the laptop you already have (even the old one). You stop buying new. You start upgrading what you have.</p>
 
-  <p>This page exists because of a shift: people are keeping machines longer, fixing them themselves, and running local-first software. The data backs it up — <strong>consumers who repair extend device life from 3 to 7 years on average</strong>, and the second-hand market for modular laptops (Framework, ThinkPad, System76) is the fastest-growing hardware segment in the EU.</p>
-
-  <p>Combine that with `.ailog`: a portable AI workflow that survives hardware turnovers, that you can move from one machine to another without losing your personal adapter, that runs on the laptop you already have (even the old one). You stop buying new. You start upgrading what you have. The `.ailog` corpus + framework-laptop-style hardware is the cycle that gets you to a 7-year productive horizon without a single AI-vendor lock-in.</p>
-
-  <div class="panel">
-    <h3 style="margin-top:0;">The 7-year ownership math</h3>
-    <p>Take an <strong>HP OMEN 15-ce0xx with GTX 1050 (2017, £899 new)</strong> — that's me, Andie Kobbie, the founder of `.ailog`. Today it runs `.ailog` inference at 6 tok/s and trains adapters at 12h. In 7 years it's been serviced twice (battery + thermal paste), retained ~30% value, and never lost the corpus. The <strong>cost per year of useful AI work</strong> is £130.</p>
-    <p>Compare to a £100/month Cursor subscription paid for 4 years = £4,800 for the same period. Same productivity. No corpus. No adapter. Vendor can revoke access any Tuesday. The math isn't even close.</p>
+  <div class="card card-elev" style="margin-top:1.5rem;padding:1.5rem;">
+    <h3 style="margin:0 0 .5rem;">The 7-year ownership math</h3>
+    <p class="t-body" style="margin:0 0 1rem;">Take an <strong class="t-amber">HP OMEN 15-ce0xx with GTX 1050 (2017, £899 new)</strong> — that's me, Andie Kobbie, the founder of `.ailog`. Today it runs `.ailog` inference at 6 tok/s and trains adapters in 12h. In 7 years it's been serviced twice (battery + thermal paste), retained ~30% value, and never lost the corpus. The <strong>cost per year of useful AI work</strong> is £130.</p>
+    <p class="t-body" style="margin:0;">Compare to a £100/month Cursor subscription paid for 4 years = £4,800 for the same period. Same productivity. No corpus. No adapter. Vendor can revoke access any Tuesday. The math isn't even close.</p>
   </div>
 
-  <footer>
-    <p><strong>`.ailog`</strong> — portable format for AI agent transcripts. <a href="/">Home</a> · <a href="/benchmarks/">Benchmarks</a> · <a href="https://github.com/ailog">GitHub</a></p>
-    <p>Affiliate disclosure: links marked <em>"aff"</em> give us a small commission at no cost to you. Funds the open-source project. We never promote anything that doesn't benchmark well on <a href="/benchmarks/">our matrix</a>.</p>
-  </footer>
+  <div class="cta" style="margin-top:2rem;">
+    <div>
+      <h3>Cross-check the numbers</h3>
+      <p>Every pick here is benchmarked on the live matrix — submit your own if you want to add to the dataset.</p>
+    </div>
+    <div class="right">
+      <a href="../benchmarks/" class="btn btn-primary">See benchmarks →</a>
+      <a href="../benchmarks/#submit" class="btn btn-ghost">Submit yours</a>
+    </div>
+  </div>
 
 </div>
 
+<footer class="foot">
+  <div class="foot-inner">
+    <div>
+      <div class="foot-brand"><span class="dot"></span>.ailog</div>
+      <p class="t-meta" style="margin:0;max-width:32ch;">Portable format for AI agent transcripts. Built by Andie Kobbie in Cardiff.</p>
+    </div>
+    <div><h4>Project</h4><ul>
+      <li><a href="../">Home</a></li>
+      <li><a href="../benchmarks/">Benchmarks</a></li>
+      <li><a href="./">Hardware advisor</a></li>
+      <li><a href="https://github.com/ailog">GitHub</a></li>
+    </ul></div>
+    <div><h4>Methodology</h4><ul>
+      <li><a href="../benchmarks/methodology">Benchmarks</a></li>
+      <li><a href="https://www.ifixit.com">iFixit scores</a></li>
+      <li><a href="https://github.com/ailog/blob/main/docs/affiliate-strategy.md">Affiliate policy</a></li>
+    </ul></div>
+    <div><h4>Connect</h4><ul>
+      <li><a href="https://github.com/andiekobbie">@andiekobbie</a></li>
+      <li><a href="mailto:andiekobbie@gmail.com">Email</a></li>
+      <li><a href="https://github.com/sponsors/andiekobbie">Sponsor</a></li>
+    </ul></div>
+  </div>
+  <div class="foot-disclosure">
+    <strong>Affiliate disclosure:</strong> Links marked "aff" give us a small commission at no cost to you. Funds the open-source `.ailog` project. We never promote anything that doesn't benchmark well on <a href="../benchmarks/">our matrix</a>. Repairability scores from <a href="https://www.ifixit.com" rel="nofollow">iFixit</a>. MIT license · v0.1 · 2026.
+  </div>
+</footer>
+
 <script>
 const RECS = {
-  browser: {
-    pick: 'Framework Laptop 13 (AMD Ryzen AI 9)',
-    why: 'On-device browser-class AI works on the NPU. Battery-first. 10/10 repairable.',
-    link: 'https://frame.work/products/laptop13-diy-amd-a9'
-  },
-  dev: {
-    pick: 'Refurbished RTX 3090 desktop + Pi 5',
-    why: 'Train + develop on the desktop (45 min/QLoRA, 132 tok/s). Run on the Pi (2.3 tok/s) for portability. Total under budget.',
-    link: null
-  },
-  edge: {
-    pick: 'Raspberry Pi 5 (8GB) + AI HAT+ 2',
-    why: '£95 hardware. Edges out everything in $/AI-workload. Battery-friendly. Repairable to the bone.',
-    link: 'https://thepihut.com/products/raspberry-pi-5'
-  },
-  workstation: {
-    pick: 'Custom desktop RTX 4090 24GB',
-    why: 'Fastest training currently benchmarkable. Modular. Repairable. 10-year PSU/RAM/GPU upgrade path.',
-    link: 'https://currys.co.uk/s/search.html?query=rtx+4090'
-  },
-  'right-to-repair': {
-    pick: 'Framework Laptop 13 or System76 Lemur Pro',
-    why: 'Both at 8+/10 on iFixit. Parts + manuals + open firmware. Survives the long haul.',
-    link: 'https://frame.work/products/laptop13-diy-amd-a9'
-  }
+  browser: { pick: 'Framework Laptop 13 (AMD Ryzen AI 9)', why: 'On-device browser-class AI works on the NPU. Battery-first. 10/10 repairable.', link: 'https://frame.work/products/laptop13-diy-amd-a9' },
+  dev: { pick: 'Refurbished RTX 3090 desktop + Pi 5', why: 'Train + develop on the desktop (45 min/QLoRA, 132 tok/s). Run on the Pi (2.3 tok/s) for portability. Total under budget.', link: null },
+  edge: { pick: 'Raspberry Pi 5 (8GB) + AI HAT+ 2', why: '£95 hardware. Edges out everything in $/AI-workload. Battery-friendly. Repairable to the bone.', link: 'https://thepihut.com/products/raspberry-pi-5' },
+  workstation: { pick: 'Custom desktop RTX 4090 24GB', why: 'Fastest training currently benchmarkable. Modular. Repairable. 10-year PSU/RAM/GPU upgrade path.', link: 'https://currys.co.uk/s/search.html?query=rtx+4090' },
+  'right-to-repair': { pick: 'Framework Laptop 13 or System76 Lemur Pro', why: 'Both at 8+/10 on iFixit. Parts + manuals + open firmware. Survives the long haul.', link: 'https://frame.work/products/laptop13-diy-amd-a9' }
 };
 
 document.getElementById('recommend').addEventListener('click', () => {
@@ -279,26 +245,30 @@ document.getElementById('recommend').addEventListener('click', () => {
   const tco = Math.round(budget * 1.2);
   const annual = (tco / years).toFixed(0);
   const fiveYearCost = (annual * 5).toFixed(0);
+  const cursorTotal = (20 * 12 * years).toLocaleString();
   const verdict = budget < 400 ? 'Edge / refurb is your friend.' :
-                  budget < 900 ? 'Mid-range sweet spot' :
-                  budget < 2000 ? 'Solid workstation range' :
-                  'Premium — repairability matters more than ever';
+                  budget < 900 ? 'Mid-range sweet spot.' :
+                  budget < 2000 ? 'Solid workstation range.' :
+                  'Premium — repairability matters more than ever.';
   document.getElementById('outcome').style.display = 'block';
   document.getElementById('outcome').innerHTML = `
-    <div class="mut">Verdict</div>
-    <div class="verdict">${verdict}</div>
-    <p style="margin:.5rem 0 1rem;"><strong>Recommended:</strong> ${rec.pick}</p>
-    <p style="margin:0 0 1rem;">${rec.why}</p>
-    <div class="grid" style="margin:1rem 0">
-      <div class="card"><div class="lbl">Budget</div><div class="val">£${budget}</div></div>
-      <div class="card"><div class="lbl">5-yr TCO</div><div class="val">£${fiveYearCost}</div></div>
-      <div class="card"><div class="lbl">Annual cost</div><div class="val">£${annual}</div></div>
-      <div class="card"><div class="lbl">Compare: Cursor sub</div><div class="val bad">£${(20*12*years).toLocaleString()}</div></div>
+    <div class="t-tag t-amber">Verdict</div>
+    <div class="verdict" style="font-size:1.2rem;font-weight:600;margin:.5rem 0 1rem;">${verdict}</div>
+    <p style="margin:0 0 .25rem;"><strong>Recommended:</strong> ${rec.pick}</p>
+    <p class="t-meta" style="margin:0 0 1rem;">${rec.why}</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.85rem;margin:.85rem 0;">
+      <div class="stat"><div class="stat-label">Budget</div><div class="stat-value">£${budget}</div></div>
+      <div class="stat"><div class="stat-label">5-yr TCO</div><div class="stat-value">£${fiveYearCost}</div></div>
+      <div class="stat"><div class="stat-label">Annual cost</div><div class="stat-value">£${annual}</div></div>
+      <div class="stat"><div class="stat-label">Cursor over same time</div><div class="stat-value" style="color:var(--crimson);">£${cursorTotal}</div></div>
     </div>
-    ${rec.link ? `<a class="aff" href="${rec.link}" rel="sponsored nofollow">View on retailer</a>` : ''}
-    <a class="aff alt" href="/benchmarks/" rel="sponsored nofollow">Check benchmarks first</a>
+    <div class="cluster">
+      ${rec.link ? `<a class="aff-link" href="${rec.link}" rel="sponsored nofollow">View on retailer</a>` : ''}
+      <a class="aff-link alt" href="../benchmarks/" rel="sponsored nofollow">Check benchmarks first</a>
+    </div>
   `;
 });
 </script>
+
 </body>
 </html>

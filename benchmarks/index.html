@@ -3,108 +3,80 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>.ailog benchmark — community hardware data for AI agent fine-tuning</title>
-<meta name="description" content="Living dataset of real-world `.ailog` fine-tuning performance across consumer hardware. RTX, Apple Silicon, Snapdragon NPU, Raspberry Pi, even a GTX 1050.">
-<style>
-  :root { --bg:#0d1117; --card:#161b22; --txt:#e6edf3; --mut:#7d8590; --acc:#58a6ff; --good:#3fb950; --warn:#d29922; --bad:#f85149; --border:#30363d; }
-  * { box-sizing: border-box; }
-  body { font-family: -apple-system, system-ui, sans-serif; margin: 0; background: var(--bg); color: var(--txt); line-height: 1.5; }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem; }
-  h1 { margin: 0 0 .25rem; font-size: 1.8rem; }
-  h2 { margin: 2.5rem 0 1rem; font-size: 1.4rem; border-bottom: 1px solid var(--border); padding-bottom: .5rem; }
-  h3 { margin: 1.5rem 0 .5rem; font-size: 1.1rem; }
-  .lede { color: var(--mut); max-width: 70ch; }
-  nav { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
-  nav a { color: var(--acc); text-decoration: none; padding: .35rem .7rem; border-radius: 6px; background: var(--card); font-size: .9rem; }
-  nav a:hover { background: #21262d; }
-  .controls { display: flex; gap: .75rem; margin: 1.5rem 0; flex-wrap: wrap; align-items: center; }
-  .controls input, .controls select { background: var(--card); color: var(--txt); border: 1px solid var(--border); padding: .5rem .75rem; border-radius: 6px; font-size: .9rem; }
-  .controls input { flex: 1; min-width: 240px; }
-  table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: .9rem; }
-  thead { background: var(--card); }
-  th, td { padding: .65rem .8rem; text-align: left; border-bottom: 1px solid var(--border); }
-  th { cursor: pointer; user-select: none; white-space: nowrap; font-weight: 600; }
-  th:hover { background: #21262d; }
-  tbody tr:hover { background: rgba(88,166,255,.06); }
-  td.num { text-align: right; font-family: 'JetBrains Mono', ui-monospace, monospace; }
-  .badge { display: inline-block; padding: .15rem .45rem; border-radius: 4px; font-size: .72rem; font-weight: 600; text-transform: uppercase; }
-  .badge.gpu { background: rgba(63,185,80,.2); color: var(--good); }
-  .badge.npu { background: rgba(88,166,255,.2); color: var(--acc); }
-  .badge.cpu { background: rgba(210,153,34,.2); color: var(--warn); }
-  .badge.cloud { background: rgba(167,139,250,.2); color: #a78bfa; }
-  .good { color: var(--good); }
-  .warn { color: var(--warn); }
-  .bad { color: var(--bad); }
-  .mut { color: var(--mut); }
-  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; margin: 1rem 0; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
-  .card .label { font-size: .8rem; color: var(--mut); text-transform: uppercase; }
-  .card .value { font-size: 1.5rem; font-weight: 700; margin: .25rem 0; font-family: 'JetBrains Mono', ui-monospace, monospace; }
-  .card .unit { font-size: .8rem; color: var(--mut); }
-  .lboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
-  .lb-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
-  .lb-card h4 { margin: 0 0 .75rem; font-size: .95rem; }
-  .lb-ol { list-style: none; padding: 0; margin: 0; counter-reset: rank; }
-  .lb-ol li { counter-increment: rank; padding: .5rem 0; border-bottom: 1px dashed var(--border); display: flex; align-items: center; gap: .5rem; font-size: .85rem; }
-  .lb-ol li:before { content: counter(rank); display: inline-flex; width: 1.5rem; height: 1.5rem; background: var(--acc); color: #0d1117; border-radius: 50%; align-items: center; justify-content: center; font-weight: 700; font-size: .75rem; flex-shrink: 0; }
-  .lb-ol li:last-child { border-bottom: 0; }
-  form { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin: 2rem 0; }
-  form .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
-  form label { display: block; font-size: .8rem; color: var(--mut); margin-bottom: .25rem; }
-  form input, form select, form textarea { width: 100%; background: #0d1117; color: var(--txt); border: 1px solid var(--border); padding: .55rem .75rem; border-radius: 6px; font-family: inherit; font-size: .9rem; }
-  form textarea { min-height: 80px; }
-  form button { background: var(--good); color: #0d1117; border: 0; padding: .7rem 1.5rem; border-radius: 6px; font-weight: 700; cursor: pointer; }
-  form button:hover { background: #2ea043; }
-  footer { border-top: 1px solid var(--border); margin-top: 4rem; padding-top: 1.5rem; color: var(--mut); font-size: .85rem; }
-  .ed { background: rgba(63,185,80,.1); border-left: 3px solid var(--good); padding: .75rem 1rem; margin: 1rem 0; border-radius: 0 6px 6px 0; }
-</style>
+<title>Benchmarks — .ailog community hardware data</title>
+<meta name="description" content="Living dataset of real-world `.ailog` fine-tuning and inference performance across consumer hardware. Community-submitted.">
+<link rel="stylesheet" href="../assets/design.css">
 </head>
 <body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a href="../" class="brand"><span class="dot"></span>.ailog</a>
+    <div class="nav-links">
+      <a href="../">Home</a>
+      <a href="./" class="active">Benchmarks</a>
+      <a href="../buy/">Buy hardware</a>
+      <a href="https://github.com/ailog">GitHub ↗</a>
+    </div>
+    <div class="nav-right">
+      <a href="https://github.com/ailog#install" class="nav-ghost">Install</a>
+      <a href="https://github.com/ailog" class="nav-cta">Star ★</a>
+    </div>
+  </div>
+</nav>
+
 <div class="wrap">
 
-  <nav>
-    <a href="/">.ailog</a>
-    <a href="/buy/">Buy hardware</a>
-    <a href="/rfs">$ curl /rfs</a>
-    <a href="https://github.com/ailog">GitHub</a>
-  </nav>
-
-  <h1>The `.ailog` benchmark</h1>
-  <p class="lede">A living, community-submitted dataset of fine-tuning and inference performance across real consumer hardware. Not synthetic. Not vendor-controlled. Just numbers people ran, in the open, with their actual `.ailog` corpus.</p>
-
-  <div class="ed">
-    <strong>How this works:</strong> Anyone can submit results — <code>ailog bench submit</code> from the CLI, or the form below. We publish everything that meets the <a href="/benchmarks/methodology">methodology</a>. No vendor scores, no sponsored placements, just hardware numbers.
+  <div class="crumbs">
+    <a href="../">Home</a>
+    <span class="sep">/</span>
+    <span class="here">Benchmarks</span>
   </div>
 
-  <h2>At a glance</h2>
-  <div class="grid">
-    <div class="card">
-      <div class="label">Submissions</div>
-      <div class="value" id="stat-count">7</div>
-      <div class="unit">community-contributed</div>
+  <section class="hero" style="padding:2rem 0 1.5rem;">
+    <div class="hero-eyebrow"><span class="dot"></span> Community-submitted · Open methodology</div>
+    <h1 style="font-size:clamp(2rem,4vw,2.6rem);font-weight:700;letter-spacing:-.025em;line-height:1.1;margin:0 0 .75rem;">The `.ailog` benchmark</h1>
+    <p class="lede" style="max-width:65ch;color:var(--text-2);">Living, community-submitted dataset of fine-tuning and inference performance across real consumer hardware. Not synthetic. Not vendor-controlled. Just numbers people ran, in the open, with their actual `.ailog` corpus.</p>
+    <div class="hero-actions">
+      <a href="#submit" class="btn btn-primary">Submit your numbers →</a>
+      <a href="methodology" class="btn btn-ghost">Methodology</a>
+      <a href="https://github.com/ailog/blob/main/benchmarks/data/baseline.json" class="btn btn-ghost">Raw JSON</a>
     </div>
-    <div class="card">
-      <div class="label">Hardware covered</div>
-      <div class="value">7</div>
-      <div class="unit">RTX 4090 → Raspberry Pi 5</div>
-    </div>
-    <div class="card">
-      <div class="label">Fastest training</div>
-      <div class="value good">18 min</div>
-      <div class="unit">RTX 4090 + Llama 3.2 3B QLoRA</div>
-    </div>
-    <div class="card">
-      <div class="label">Works on legacy</div>
-      <div class="value warn">GTX 1050</div>
-      <div class="unit">2017 laptop, 12h training</div>
-    </div>
-难怪
-  <h2>The full matrix</h2>
+  </section>
 
-  <div class="controls">
-    <input type="search" id="q" placeholder="Filter by hardware, model, or method…">
-    <select id="sort">
+  <!-- AT A GLANCE -->
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2rem;">
+    <div class="stat">
+      <div class="stat-label">Submissions</div>
+      <div class="stat-value amber" id="stat-count">7</div>
+      <div class="stat-foot">community-contributed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Hardware covered</div>
+      <div class="stat-value">7</div>
+      <div class="stat-foot">RTX 4090 → Raspberry Pi 5</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Fastest training</div>
+      <div class="stat-value emerald">18 min</div>
+      <div class="stat-foot">RTX 4090 · Llama-3.2 3B QLoRA</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Works on legacy</div>
+      <div class="stat-value" style="font-size:1.3rem;">GTX 1050</div>
+      <div class="stat-foot">2017 laptop · 6.2 tok/s</div>
+    </div>
+  </section>
+
+  <!-- FILTERS -->
+  <section class="section-title">
+    <h2>Full matrix</h2>
+    <span class="count" id="filter-count">7 rows</span>
+  </section>
+
+  <div class="cluster" style="margin-bottom:1rem;">
+    <input id="q" class="input" type="search" placeholder="Filter hardware, model, or method…" style="flex:1;min-width:240px;">
+    <select id="sort" class="select" style="max-width:280px;">
       <option value="training_time_min">Sort: training time (asc)</option>
       <option value="inference_tok_per_sec">Sort: inference tok/s (desc)</option>
       <option value="power_w">Sort: power watts (asc)</option>
@@ -112,10 +84,20 @@
       <option value="task_acc">Sort: quality (desc)</option>
     </select>
   </div>
+  <div class="cluster" style="margin-bottom:1rem;">
+    <span class="chip active" data-filter="all">All</span>
+    <span class="chip" data-filter="gpu">GPU</span>
+    <span class="chip" data-filter="npu">NPU</span>
+    <span class="chip" data-filter="cpu">CPU</span>
+    <span class="chip" data-filter="cloud">Cloud</span>
+    <span class="chip" data-filter="edge">Edge</span>
+  </div>
 
-  <table id="matrix">
+  <!-- MATRIX -->
+  <table class="data-table" id="matrix">
     <thead>
       <tr>
+        <th>#</th>
         <th>Hardware</th>
         <th>Type</th>
         <th>Model</th>
@@ -130,38 +112,44 @@
     </thead>
     <tbody></tbody>
   </table>
+  <p class="t-meta" style="margin-top:.85rem;">All times wall-clock. Quality = task accuracy on a held-out `.ailog` test split. <code>power_w</code> measured at the wall for desktops, from HWMonitor for laptops. <a href="methodology">Methodology →</a></p>
 
-  <p class="mut" style="margin-top:1rem;font-size:.85rem;">All times wall-clock. Quality = task accuracy on a held-out `.ailog` test split. <code>power_w</code> measured at the wall for desktops, from HWMonitor for laptops.</p>
-
-  <h2>Leaderboards</h2>
-  <div class="lboard">
-    <div class="lb-card"><h4>Fastest training</h4><ol class="lb-ol" id="lb-fastest-training"></ol></div>
-    <div class="lb-card"><h4>Fastest inference</h4><ol class="lb-ol" id="lb-fastest-inference"></ol></div>
-    <div class="lb-card"><h4>Lowest power</h4><ol class="lb-ol" id="lb-cheapest-power"></ol></div>
-    <div class="lb-card"><h4>Best quality</h4><ol class="lb-ol" id="lb-best-quality"></ol></div>
-    <div class="lb-card"><h4>Works on legacy</h4><ol class="lb-ol" id="lb-works-on-legacy"></ol></div>
+  <!-- LEADERBOARDS -->
+  <section class="section-title" style="margin-top:3rem;"><h2>Leaderboards</h2></section>
+  <div class="lb">
+    <div class="lb-card"><h3>Fastest training</h3><ol class="lb-list" id="lb-fastest-training"></ol></div>
+    <div class="lb-card"><h3>Fastest inference</h3><ol class="lb-list" id="lb-fastest-inference"></ol></div>
+    <div class="lb-card"><h3>Lowest power</h3><ol class="lb-list" id="lb-cheapest-power"></ol></div>
+    <div class="lb-card"><h3>Best quality</h3><ol class="lb-list" id="lb-best-quality"></ol></div>
+    <div class="lb-card"><h3>Works on legacy</h3><ol class="lb-list" id="lb-works-on-legacy"></ol></div>
   </div>
 
-  <h2>Submit your numbers</h2>
+  <!-- SUBMIT FORM -->
+  <section class="section-title" id="submit" style="margin-top:3rem;"><h2>Submit your numbers</h2></section>
+  <div class="callout">
+    <h4>How submission works</h4>
+    Anyone can submit — via this form, or <code>ailog bench submit</code> from the CLI. We publish everything that meets the <a href="methodology">methodology</a>. No vendor scores, no sponsored placements, just hardware numbers. The first 20 submitters get a `.ailog` contributor sticker + leaderboard credit.
+  </div>
 
-  <form id="submit-form">
-    <div class="row">
-      <div><label>Your hardware</label><input name="hardware" required placeholder="e.g. RTX 4090 / M3 Max / Snapdragon X Elite / GTX 1050"></div>
-      <div><label>VRAM / RAM (GB)</label><input name="vram_gb" type="number" min="0" step="0.5"></div>
-      <div><label>TDP / power (W)</label><input name="tdp_w" type="number" min="0" step="1"></div>
-      <div><label>Compute type</label>
-        <select name="type">
+  <form id="submit-form" class="card" style="margin-top:1rem;padding:1.5rem;">
+    <div class="form-row">
+      <div><label class="label" for="f-hardware">Your hardware</label><input class="input" id="f-hardware" name="hardware" required placeholder="e.g. RTX 4090 / M3 Max / GTX 1050"></div>
+      <div><label class="label" for="f-vram">VRAM / RAM (GB)</label><input class="input" id="f-vram" name="vram_gb" type="number" min="0" step="0.5"></div>
+      <div><label class="label" for="f-tdp">TDP / power (W)</label><input class="input" id="f-tdp" name="tdp_w" type="number" min="0" step="1"></div>
+      <div><label class="label" for="f-type">Compute type</label>
+        <select class="select" id="f-type" name="type">
           <option value="gpu">GPU (NVIDIA / AMD)</option>
           <option value="npu">NPU (Qualcomm / Intel / Apple)</option>
           <option value="cpu">CPU only</option>
           <option value="cloud">Cloud (Colab / Lambda / etc.)</option>
+          <option value="edge">Edge (Pi-class)</option>
         </select>
       </div>
     </div>
-    <div class="row">
-      <div><label>Model</label><input name="model" required placeholder="e.g. llama-3.2-3b"></div>
-      <div><label>Method</label>
-        <select name="method">
+    <div class="form-row">
+      <div><label class="label" for="f-model">Model</label><input class="input" id="f-model" name="model" required placeholder="e.g. llama-3.2-3b"></div>
+      <div><label class="label" for="f-method">Method</label>
+        <select class="select" id="f-method" name="method">
           <option value="qlora-4bit">QLoRA 4-bit</option>
           <option value="qlora-8bit">QLoRA 8-bit</option>
           <option value="qlora-int4">QLoRA INT4 (Olive)</option>
@@ -171,140 +159,181 @@
           <option value="full-finetune">Full fine-tune</option>
         </select>
       </div>
-      <div><label>Training time (min)</label><input name="training_time_min" type="number" min="0" step="0.1"></div>
-      <div><label>Inference tok/s</label><input name="inference_tok_per_sec" type="number" min="0" step="0.1"></div>
+      <div><label class="label" for="f-train">Training time (min)</label><input class="input" id="f-train" name="training_time_min" type="number" min="0" step="0.1"></div>
+      <div><label class="label" for="f-infer">Inference tok/s</label><input class="input" id="f-infer" name="inference_tok_per_sec" type="number" min="0" step="0.1"></div>
     </div>
-    <div class="row">
-      <div><label>Power used (W)</label><input name="power_w" type="number" min="0" step="1"></div>
-      <div><label>Quality (task acc 0–1)</label><input name="task_acc" type="number" min="0" max="1" step="0.01"></div>
-      <div><label>VRAM used (GB)</label><input name="vram_used_gb" type="number" min="0" step="0.1"></div>
-      <div><label>Your handle</label><input name="submitted_by" required placeholder="e.g. andiekobbie@chromium"></div>
+    <div class="form-row">
+      <div><label class="label" for="f-power">Power used (W)</label><input class="input" id="f-power" name="power_w" type="number" min="0" step="1"></div>
+      <div><label class="label" for="f-quality">Quality (task acc 0–1)</label><input class="input" id="f-quality" name="task_acc" type="number" min="0" max="1" step="0.01"></div>
+      <div><label class="label" for="f-vram-used">VRAM used (GB)</label><input class="input" id="f-vram-used" name="vram_used_gb" type="number" min="0" step="0.1"></div>
+      <div><label class="label" for="f-by">Your handle</label><input class="input" id="f-by" name="submitted_by" required placeholder="e.g. andiekobbie@chromium"></div>
     </div>
-    <div><label>Notes</label><textarea name="notes" placeholder="Machine specs, cooling, observations, gotchas…"></textarea></div>
-    <p style="margin-top:1rem;"><button type="submit">Submit benchmark</button></p>
-    <p class="mut" id="form-status" style="margin-top:.5rem;font-size:.85rem;"></p>
+    <div class="form-row">
+      <div style="grid-column:1 / -1;"><label class="label" for="f-notes">Notes</label><textarea class="textarea" id="f-notes" name="notes" rows="3" placeholder="Machine specs, cooling, observations, gotchas…"></textarea></div>
+    </div>
+    <div class="cluster">
+      <button type="submit" class="btn btn-primary">Submit benchmark</button>
+      <a href="https://github.com/ailog/blob/main/docs/benchmarks/methodology.md" class="btn btn-ghost">Read methodology</a>
+    </div>
+    <p id="form-status" class="t-meta" style="margin-top:.75rem;"></p>
   </form>
 
-  <p class="ed">
-    <strong>Aim:</strong> become the canonical "will this thing run my local AI?" reference. Like Phoronix for AI agents. Like PassMark for AI workloads. Live dataset, no vendor sponsorship, fully reproducible.
-  </p>
-
-  <footer>
-    <p><strong>`.ailog`</strong> — portable format for AI agent transcripts. <a href="/">Home</a> · <a href="https://github.com/ailog">GitHub</a> · <a href="/rfs">curl /rfs</a></p>
-    <p>Methodology: <a href="/benchmarks/methodology">ailog.dev/benchmarks/methodology</a>. Submit: <code>ailog bench submit</code> via CLI. Data: <a href="/benchmarks/data/baseline.json">baseline.json</a> (machine-readable).</p>
-  </footer>
+  <div class="cta" style="margin-top:2rem;">
+    <div>
+      <h3>Help make this the canonical reference</h3>
+      <p>Phoronix for AI workloads. PassMark for LLMs. Open methodology, no vendor sponsorship.</p>
+    </div>
+    <div class="right">
+      <a href="https://github.com/ailog/issues" class="btn btn-ghost">Open an issue</a>
+    </div>
+  </div>
 
 </div>
 
+<footer class="foot">
+  <div class="foot-inner">
+    <div>
+      <div class="foot-brand"><span class="dot"></span>.ailog</div>
+      <p class="t-meta" style="margin:0;max-width:32ch;">Portable format for AI agent transcripts. Built by Andie Kobbie in Cardiff.</p>
+    </div>
+    <div><h4>Project</h4><ul>
+      <li><a href="../">Home</a></li>
+      <li><a href="./">Benchmarks</a></li>
+      <li><a href="../buy/">Hardware advisor</a></li>
+      <li><a href="https://github.com/ailog">GitHub</a></li>
+    </ul></div>
+    <div><h4>Submit</h4><ul>
+      <li><a href="https://github.com/ailog/blob/main/benchmarks/data/baseline.json">baseline.json (raw)</a></li>
+      <li><a href="methodology">Methodology</a></li>
+      <li><a href="https://github.com/ailog/issues">File an issue</a></li>
+    </ul></div>
+    <div><h4>Connect</h4><ul>
+      <li><a href="https://github.com/andiekobbie">@andiekobbie</a></li>
+      <li><a href="mailto:andiekobbie@gmail.com">Email</a></li>
+      <li><a href="https://github.com/sponsors/andiekobbie">Sponsor</a></li>
+    </ul></div>
+  </div>
+  <div class="foot-disclosure">
+    <strong>Affiliate disclosure:</strong> Links may earn commission. Funds the open-source project. No sponsored placements. Methodology <a href="methodology">is open</a>. MIT licensed.
+  </div>
+</footer>
+
 <script>
-const DATA_URL = '/benchmarks/data/baseline.json';
-
 (async () => {
-  const data = await fetch(DATA_URL).then(r => r.json()).catch(() => window.baseline);
-  const rows = data.matrix;
-  document.getElementById('stat-count').textContent = data.submission_count || rows.length;
-  renderTable(rows);
-  renderLeaderboards(data.leaderboards, rows);
-  bindFilters(rows, data.leaderboards);
-  bindForm();
-})();
+  const DATA_URL = './data/baseline.json';
+  let data;
+  try { data = await fetch(DATA_URL).then(r => r.json()); }
+  catch (e) { data = window.baseline || { matrix: [], leaderboards: {} }; }
 
-function badgeFor(entry) {
-  if (entry.hardware.cloud) return '<span class="badge cloud">cloud</span>';
-  if (entry.hardware.npu) return '<span class="badge npu">NPU</span>';
-  if (entry.hardware.vram_gb === undefined || entry.hardware.vram_gb === null) return '<span class="badge cpu">CPU</span>';
-  return '<span class="badge gpu">GPU</span>';
-}
+  document.getElementById('stat-count').textContent = data.submission_count || data.matrix.length;
 
-function rowHTML(e) {
-  const r = e.results, q = e.quality, h = e.hardware;
-  const memory = h.cloud ? 'cloud' : (h.unified_memory ? `${h.vram_gb}GB UM` : `${h.vram_gb}GB`);
-  return `<tr>
-    <td><strong>${e.hardware.gpu || e.hardware.cpu || e.hardware.npu || h.cloud}</strong> <span class="mut">${memory}</span></td>
-    <td>${badgeFor(e)}</td>
-    <td>${e.model}</td>
-    <td><code>${e.method}</code></td>
-    <td class="num">${r.training_time_min != null ? r.training_time_min.toFixed(0) + ' min' : '—'}</td>
-    <td class="num">${r.inference_tok_per_sec != null ? r.inference_tok_per_sec.toFixed(1) : '—'}</td>
-    <td class="num">${r.vram_used_gb != null ? r.vram_used_gb.toFixed(1) + ' GB' : '—'}</td>
-    <td class="num">${r.power_w != null ? r.power_w + ' W' : '—'}</td>
-    <td class="num">${q && q.task_acc != null ? (q.task_acc*100).toFixed(0) + '%' : '—'}</td>
-    <td class="mut" style="font-size:.75rem;">${e.submitted_by}</td>
-  </tr>`;
-}
-
-function renderTable(rows) {
-  document.querySelector('#matrix tbody').innerHTML = rows.map(rowHTML).join('');
-}
-
-function renderLeaderboards(lb, rows) {
-  const byId = Object.fromEntries(rows.map(r => [r.id, r]));
-  for (const [name, ids] of Object.entries(lb || {})) {
-    const el = document.getElementById('lb-' + name);
-    if (!el) continue;
-    el.innerHTML = ids.map(id => {
-      const e = byId[id];
-      if (!e) return '';
-      const label = e.hardware.gpu || e.hardware.cpu || e.hardware.npu || e.id;
-      return `<li>${label} <span class="mut">— ${e.model}</span></li>`;
-    }).join('');
-  }
-}
-
-function bindFilters(rows, lb) {
+  // filter state
+  let activeType = 'all';
   const q = document.getElementById('q');
   const sort = document.getElementById('sort');
-  function apply() {
-    const term = (q.value || '').toLowerCase();
-    let filtered = rows.filter(e =>
-      !term ||
-      (e.hardware.gpu || e.hardware.cpu || e.hardware.npu || '').toLowerCase().includes(term) ||
-      e.model.toLowerCase().includes(term) ||
-      e.method.toLowerCase().includes(term)
-    );
-    const k = sort.value;
-    filtered = [...filtered].sort((a,b) => {
-      const av = k === 'inference_tok_per_sec' || k === 'vram_gb' || k === 'task_acc'
-        ? -1 * ((a.results[k] ?? a.quality?.[k]) ?? -Infinity)
-        : ((a.results[k]) ?? Infinity);
-      const bv = k === 'inference_tok_per_sec' || k === 'vram_gb' || k === 'task_acc'
-        ? -1 * ((b.results[k] ?? b.quality?.[k]) ?? -Infinity)
-        : ((b.results[k]) ?? Infinity);
-      return av - bv;
-    });
-    renderTable(filtered);
-  }
-  q.addEventListener('input', apply);
-  sort.addEventListener('change', apply);
-}
 
-function bindForm() {
-  const form = document.getElementById('submit-form');
-  const status = document.getElementById('form-status');
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const data = Object.fromEntries(new FormData(form).entries());
-    const payload = {
-      id: `${(data.hardware||'unknown').toLowerCase().replace(/[^a-z0-9]+/g,'-')}-${Date.now()}`,
-      hardware: { [data.type === 'cloud' ? 'cloud' : data.type]: data.hardware, vram_gb: +data.vram_gb, tdp_w: +data.tdp_w },
-      model: data.model, method: data.method,
-      results: { training_time_min: +data.training_time_min, inference_tok_per_sec: +data.inference_tok_per_sec, power_w: +data.power_w, vram_used_gb: +data.vram_used_gb },
-      quality: { task_acc: +data.task_acc },
-      submitted_by: data.submitted_by,
-      submitted_at: new Date().toISOString(),
-      reproducible: false,
-      notes: data.notes || ''
-    };
-    status.textContent = 'Submitting to /.ailog benchmark inbox…';
-    try {
-      const r = await fetch('/benchmarks/submit', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
-      status.innerHTML = `Thanks! Submission <code>${payload.id}</code> queued. We'll publish once verified.`;
-      form.reset();
-    } catch (err) {
-      status.innerHTML = `Submission captured locally — copy of payload: <pre style="margin-top:.5rem;background:#0d1117;padding:.5rem;border-radius:4px;font-size:.75rem;overflow:auto">${JSON.stringify(payload, null, 2)}</pre>`;
+  function tagFor(e) {
+    if (e.hardware.cloud) return ['cloud','tag-cloud'];
+    if (e.hardware.npu)   return ['npu','tag-npu'];
+    if (e.hardware.gpu || (e.hardware.vram_gb && e.hardware.vram_gb >= 2)) return ['gpu','tag-gpu'];
+    if ((e.hardware.vram_gb || 0) <= 8 && (e.hardware.tdp_w || 0) < 20) return ['edge','tag-edge'];
+    return ['cpu','tag-cpu'];
+  }
+  function shortName(e) {
+    const h = e.hardware;
+    return h.gpu || h.cpu || h.npu || (h.cloud ? 'Cloud GPU' : 'Unknown');
+  }
+  function rankBadge(i) {
+    if (i === 0) return '<span class="rank r1">1</span>';
+    if (i === 1) return '<span class="rank r2">2</span>';
+    if (i === 2) return '<span class="rank r3">3</span>';
+    return `<span class="rank">${i + 1}</span>`;
+  }
+  function rowHTML(e, i) {
+    const r = e.results, q = e.quality, h = e.hardware;
+    const [type, cls] = tagFor(e);
+    const memory = h.cloud ? 'cloud' : (h.unified_memory ? `${h.vram_gb}GB UM` : `${h.vram_gb}GB`);
+    return `<tr>
+      <td>${rankBadge(i)}</td>
+      <td class="strong">${shortName(e)} <span class="t-meta">${memory}</span></td>
+      <td><span class="tag ${cls}">${type}</span></td>
+      <td>${e.model}</td>
+      <td><code style="background:transparent;color:var(--mut);font-size:.8rem;">${e.method}</code></td>
+      <td class="num">${r.training_time_min != null ? r.training_time_min.toFixed(0) + ' min' : '—'}</td>
+      <td class="num">${r.inference_tok_per_sec != null ? r.inference_tok_per_sec.toFixed(1) : '—'}</td>
+      <td class="num">${r.vram_used_gb != null ? r.vram_used_gb.toFixed(1) + ' GB' : '—'}</td>
+      <td class="num">${r.power_w != null ? r.power_w + ' W' : '—'}</td>
+      <td class="num">${q && q.task_acc != null ? (q.task_acc * 100).toFixed(0) + '%' : '—'}</td>
+      <td class="t-meta" style="font-size:.75rem;">${e.submitted_by}</td>
+    </tr>`;
+  }
+  function applyFilters() {
+    const term = (q.value || '').toLowerCase();
+    let rows = data.matrix.filter(e => {
+      const [type] = tagFor(e);
+      if (activeType !== 'all' && type !== activeType) return false;
+      if (!term) return true;
+      const blob = `${shortName(e)} ${e.model} ${e.method} ${e.submitted_by}`.toLowerCase();
+      return blob.includes(term);
+    });
+    const k = sort.value;
+    rows = [...rows].sort((a, b) => {
+      const get = e => (e.results[k] ?? e.quality?.[k]) ?? null;
+      const av = get(a), bv = get(b);
+      if (av == null && bv == null) return 0;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      const desc = ['inference_tok_per_sec', 'vram_gb', 'task_acc'].includes(k);
+      return desc ? bv - av : av - bv;
+    });
+    document.querySelector('#matrix tbody').innerHTML = rows.map(rowHTML).join('');
+    document.getElementById('filter-count').textContent = `${rows.length} rows`;
+  }
+  function renderLeaderboards() {
+    const byId = Object.fromEntries(data.matrix.map(r => [r.id, r]));
+    for (const [name, ids] of Object.entries(data.leaderboards || {})) {
+      const el = document.getElementById('lb-' + name);
+      if (!el) continue;
+      el.innerHTML = ids.map(id => {
+        const e = byId[id];
+        if (!e) return '';
+        return `<li><span class="who">${shortName(e)}</span><span class="what">${e.model}</span></li>`;
+      }).join('');
     }
+  }
+  q.addEventListener('input', applyFilters);
+  sort.addEventListener('change', applyFilters);
+  document.querySelectorAll('.chip[data-filter]').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.chip[data-filter]').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      activeType = chip.dataset.filter;
+      applyFilters();
+    });
   });
-}
+  document.getElementById('submit-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const fd = Object.fromEntries(new FormData(e.target).entries());
+    const payload = {
+      id: `${(fd.hardware || 'unknown').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now()}`,
+      hardware: { [fd.type === 'cloud' ? 'cloud' : fd.type]: fd.hardware, vram_gb: +fd.vram_gb, tdp_w: +fd.tdp_w },
+      model: fd.model, method: fd.method,
+      results: { training_time_min: +fd.training_time_min, inference_tok_per_sec: +fd.inference_tok_per_sec, power_w: +fd.power_w, vram_used_gb: +fd.vram_used_gb },
+      quality: { task_acc: +fd.task_acc },
+      submitted_by: fd.submitted_by, submitted_at: new Date().toISOString(),
+      reproducible: false, notes: fd.notes || ''
+    };
+    const status = document.getElementById('form-status');
+    status.textContent = 'Submitting…';
+    fetch('./submit', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) })
+      .then(r => status.innerHTML = `Thanks — submission <code>${payload.id}</code> queued. We'll publish once verified.`)
+      .catch(() => status.innerHTML = `Captured locally — payload:<pre style="margin-top:.5rem;background:var(--bg);padding:.5rem;border-radius:4px;font-size:.72rem;overflow:auto;max-height:240px;">${JSON.stringify(payload, null, 2)}</pre>`);
+    e.target.reset();
+  });
+  renderLeaderboards();
+  applyFilters();
+})();
 </script>
+
 </body>
 </html>
